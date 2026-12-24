@@ -1,0 +1,4 @@
+Put the file "fake reviews dataset.csv" in this folder, then run train_model.py again.
+Download it from https://osf.io/tyue9/
+
+demo_reviews.csv is a tiny made-up practice file. Results from it are not meaningful.

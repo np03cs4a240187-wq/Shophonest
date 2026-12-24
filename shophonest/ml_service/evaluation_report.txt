@@ -1,0 +1,53 @@
+Data: demo_reviews.csv, 48 training and 12 test reviews
+
+Baseline (always guesses the most common label)
+              precision    recall  f1-score   support
+
+    original       0.50      1.00      0.67         6
+  suspicious       0.00      0.00      0.00         6
+
+    accuracy                           0.50        12
+   macro avg       0.25      0.50      0.33        12
+weighted avg       0.25      0.50      0.33        12
+Confusion matrix:
+[[6 0]
+ [6 0]]
+
+Naive Bayes
+              precision    recall  f1-score   support
+
+    original       1.00      1.00      1.00         6
+  suspicious       1.00      1.00      1.00         6
+
+    accuracy                           1.00        12
+   macro avg       1.00      1.00      1.00        12
+weighted avg       1.00      1.00      1.00        12
+Confusion matrix:
+[[6 0]
+ [0 6]]
+
+Linear SVM
+              precision    recall  f1-score   support
+
+    original       1.00      1.00      1.00         6
+  suspicious       1.00      1.00      1.00         6
+
+    accuracy                           1.00        12
+   macro avg       1.00      1.00      1.00        12
+weighted avg       1.00      1.00      1.00        12
+Confusion matrix:
+[[6 0]
+ [0 6]]
+
+Logistic Regression
+              precision    recall  f1-score   support
+
+    original       1.00      1.00      1.00         6
+  suspicious       1.00      1.00      1.00         6
+
+    accuracy                           1.00        12
+   macro avg       1.00      1.00      1.00        12
+weighted avg       1.00      1.00      1.00        12
+Confusion matrix:
+[[6 0]
+ [0 6]]
