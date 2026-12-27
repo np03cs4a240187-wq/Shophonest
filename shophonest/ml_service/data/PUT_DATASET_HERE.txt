@@ -1,4 +1,31 @@
-Put the file "fake reviews dataset.csv" in this folder, then run train_model.py again.
-Download it from https://osf.io/tyue9/
+Two public datasets go in this folder. They are not stored in Git: they are big
+and belong to other people. You only need them to train or test the model again.
+The website works without them, because the trained model.joblib is included.
 
-demo_reviews.csv is a tiny made-up practice file. Results from it are not meaningful.
+
+1. fake reviews dataset.csv  (needed by train_model.py)
+
+   Get it from:  https://www.kaggle.com/datasets/mexwell/fake-reviews-dataset
+                 (free Kaggle login; the Kaggle page gives the licence as CC BY 4.0)
+   Original:     https://osf.io/tyue9/
+   Contents:     40,432 product reviews. 20,216 are real Amazon reviews (OR) and
+                 20,216 were written by a computer program (CG).
+   Cite:         Salminen et al., 2022, https://doi.org/10.1016/j.jretconser.2021.102771
+
+   Unzip it here and name the file exactly:  fake reviews dataset.csv
+
+
+2. op_spam_v1.4  (needed by test_on_human_fakes.py)
+
+   Get it from:  https://myleott.com/op_spam_v1.4.zip
+   Licence:      CC BY-NC-SA 3.0 (free for non-commercial use)
+   Contents:     1,600 hotel reviews. 800 are real and 800 were invented by people
+                 who were paid to write them.
+   Cite:         Ott et al., 2011 and Ott et al., 2013
+
+   Unzip it here, so that you have the folder data/op_spam_v1.4
+
+
+Limits of these labels: "suspicious" in the first dataset means written by a
+computer. It does not mean that a dishonest seller wrote it. The "original"
+reviews are assumed to be honest, but nobody checked each one.
