@@ -38,12 +38,14 @@ If you only have time for three files, learn `ranking.php`, `data.php` and `trai
 
 ## The ranking, worked out by hand
 
-Himchuli Audio, Balanced ranking (price 40, rating 30, credibility 30). The cheapest price is 4,150 and the highest is 4,990.
+Himchuli Audio, Balanced ranking (price 40, rating 30, credibility 30). The cheapest price is 4,150.
 
-- Price: (4990 - 4290) / (4990 - 4150) = 0.833. Then 0.833 x 40 = **33.3**
+- Price: 4150 / 4290 = 0.967. Then 0.967 x 40 = **38.7**
 - Rating: 4.4 / 5 = 0.88. Then 0.88 x 30 = **26.4**
 - Credibility: 74 / 100 = 0.74. Then 0.74 x 30 = **22.2**
-- Total: 33.3 + 26.4 + 22.2 = 81.9, shown as **82**
+- Total: 38.7 + 26.4 + 22.2 = 87.3, shown as **87**
+
+The price score is the lowest price divided by the seller's price. The literature review uses the same formula (Table 3).
 
 The credibility part changes when you train on the real dataset. The method stays the same.
 
@@ -57,6 +59,10 @@ The margin and the cut-off points are simple rules chosen for this project. They
 Say this before the examiner does.
 
 ## Questions you may get
+
+**Why is the cheapest seller not always first, even with "Price matters most"?**
+The price score falls in proportion to the price. Himchuli Audio costs about 3% more than the cheapest seller, so its price
+score is only about 3% lower. Better reviews can make up for that small difference. A much higher price is harder to make up for.
 
 **What is TF-IDF?**
 A way to turn text into numbers. A word gets a high number if it appears often in this review but rarely in the others.

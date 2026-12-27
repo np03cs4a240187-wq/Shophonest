@@ -12,7 +12,7 @@ const WEIGHTS = [
 ];
 
 const PRIORITY_NAMES = [
-    'price'       => 'Lowest price',
+    'price'       => 'Price matters most',
     'credibility' => 'Most credible reviews',
     'balanced'    => 'Balanced',
 ];
@@ -51,13 +51,12 @@ function rank_offers($offers, $priority)
     $useCredibility = has_all_estimates($offers);
     $weights = get_weights($priority, $useCredibility);
     $lowest = min(array_column($offers, 'price'));
-    $highest = max(array_column($offers, 'price'));
 
     foreach ($offers as $i => $offer) {
         // First turn each value into a number from 0 to 1, so that rupees,
         // stars and credibility can be added together fairly.
-        // Price: the cheapest seller gets 1 and the most expensive gets 0.
-        $price = $highest > $lowest ? ($highest - $offer['price']) / ($highest - $lowest) : 1;
+        // Price: lowest price divided by this seller's price. The cheapest gets 1.
+        $price = $lowest / $offer['price'];
         $rating = $offer['rating'] / 5;
         $credibility = $useCredibility ? $offer['credibility']['middle'] / 100 : 0;
 
