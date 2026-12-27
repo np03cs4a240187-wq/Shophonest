@@ -1,0 +1,110 @@
+/* ShopHonest styles. Bootstrap gives the grid and the mobile menu.
+   This file adds our own look from the Figma design. */
+
+@font-face {
+    font-family: 'Anek Latin';
+    src: url('../fonts/AnekLatin.woff2') format('woff2');
+    font-weight: 400 800;
+    font-display: swap;
+}
+
+/* The colours of the design, in one place */
+:root {
+    --pine: #0f3b36;
+    --pine-soft: #3f625d;
+    --marigold: #ffb000;
+    --rani: #d81e6a;
+    --mint: #e3f1ec;
+}
+
+
+/* Basics */
+
+body { font-family: 'Anek Latin', sans-serif; font-size: 17px; line-height: 1.45; color: var(--pine); background: white; }
+main { overflow-x: clip; }
+
+h1 { font-size: clamp(44px, 5.6vw, 80px); font-weight: 800; line-height: 0.92; letter-spacing: -0.03em; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--pine-soft); }
+.large { font-size: 20px; }
+
+/* Shows which link or button is selected when using the keyboard */
+:focus-visible { outline: 3px solid var(--rani); outline-offset: 3px; }
+
+.page-width { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 72px; }
+.page { padding-top: 48px; padding-bottom: 120px; }
+
+/* Our photos have a white background. Multiply makes the white disappear. */
+.photo { mix-blend-mode: multiply; object-fit: contain; }
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 2px solid var(--marigold);
+    border-radius: 6px;
+    background: var(--marigold);
+    color: var(--pine);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.button:hover { background: #ffc13b; color: var(--pine); }
+
+
+/* Header and footer */
+
+.site-header { min-height: 88px; padding: 0; }
+.site-header .page-width { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+#menu { flex-grow: 0; gap: 36px; }
+#menu a { font-size: 16px; font-weight: 600; text-decoration: none; padding: 12px 0; }
+#menu a:hover { text-decoration: underline; }
+.home .site-header { background: var(--mint); }
+
+.site-footer { background: var(--pine); color: white; padding: 56px 0 64px; }
+.site-footer .page-width { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
+.site-footer p { max-width: 440px; margin: 12px 0 0; font-size: 15px; color: var(--mint); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 36px; }
+.site-footer nav a { font-size: 16px; font-weight: 600; text-decoration: none; padding: 10px 0; }
+.site-footer a:hover { color: var(--marigold); }
+
+
+/* Home page */
+
+.hero { background: var(--mint); }
+.stage { position: relative; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 72px; }
+.hero .stage { height: 820px; }
+.hero-text { position: relative; z-index: 1; width: 48%; padding-top: 44px; }
+.hero h1 { white-space: nowrap; font-size: clamp(56px, 8.6vw, 124px); line-height: 0.88; letter-spacing: -0.035em; margin-bottom: 36px; }
+
+.search-box { display: flex; max-width: 612px; padding: 10px; border: 2px solid var(--pine); border-radius: 10px; background: white; }
+.search-box input { flex: 1; min-width: 0; padding: 0 14px; border: 0; background: none; font-size: 20px; color: var(--pine); }
+.search-box input::placeholder { color: var(--pine-soft); }
+.try { margin-top: 28px; color: var(--pine-soft); }
+.try a { display: inline-block; margin-left: 12px; color: var(--pine); font-size: 16px; font-weight: 600; }
+
+.hero-art { position: absolute; left: 44.4%; bottom: 40px; width: 59.7%; aspect-ratio: 860 / 820; }
+.hero-photo { position: absolute; left: 17.4%; top: 12.4%; width: 68.6%; }
+
+
+/* Tablets and phones */
+
+@media (max-width: 1199px) {
+    .page-width, .stage { padding-left: 24px; padding-right: 24px; }
+    .hero .stage { height: auto; }
+    .hero-text { width: 100%; padding-top: 20px; }
+    .hero h1 { font-size: clamp(56px, 11vw, 100px); margin-bottom: 28px; }
+    .hero-art { position: static; width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: auto; }
+    .hero-photo { position: static; width: 100%; }
+}
+
+@media (max-width: 767px) {
+    .site-header { min-height: 64px; }
+    #menu a { display: block; }
+    .page { padding-top: 24px; padding-bottom: 72px; }
+    .search-box { flex-direction: column; gap: 10px; padding: 0; border: 0; background: none; }
+    .search-box input { min-height: 56px; border: 2px solid var(--pine); border-radius: 10px; background: white; }
+}
