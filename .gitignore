@@ -1,0 +1,15 @@
+# Private settings and downloaded files
+.env
+node_modules/
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
