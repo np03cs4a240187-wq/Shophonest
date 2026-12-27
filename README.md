@@ -32,12 +32,11 @@ for the plain PHP website and `.env` for Laravel.
 
 ## 2. Run the plain PHP website
 
-First time only, install the Python packages and train the model:
+First time only, install the Python packages. The trained model is already included.
 
 ```
 cd shophonest/ml_service
 py -m pip install -r requirements.txt
-py train_model.py
 ```
 
 Every time:
@@ -83,14 +82,15 @@ php artisan serve
 The Laravel version can't score reviews yet. It says "Review estimate unavailable" until you have opened a product
 once in the plain PHP website with `app.py` running. That saves the scores in the shared database.
 
-## Before you report any results
+## Train and test the model again (optional)
 
-The model is trained on a tiny made-up practice file (60 reviews), so its accuracy means nothing yet.
-Download `fake reviews dataset.csv` from https://osf.io/tyue9/, put it in `shophonest/ml_service/data`, and then:
+The results to report are already saved in `shophonest/ml_service`, in `evaluation_report.txt` and `evaluation_human_fakes.txt`.
+To produce them again, download the datasets as `shophonest/ml_service/data/PUT_DATASET_HERE.txt` explains. Then, in `shophonest/ml_service`:
 
-1. Run `py train_model.py` again. The results are saved in `evaluation_report.txt`.
-2. Restart `app.py`.
-3. Import `shophonest.sql` again so that every review gets a new score. This also deletes the accounts you made.
+1. Run `py train_model.py`. It stops if the dataset is missing.
+2. Run `py test_on_human_fakes.py`.
+3. Restart `app.py`.
+4. Import `shophonest.sql` again so that every review gets a new score. This also deletes the accounts you made.
 
 ## If something goes wrong
 
@@ -98,7 +98,7 @@ Download `fake reviews dataset.csv` from https://osf.io/tyue9/, put it in `shoph
 |---|---|
 | Cannot connect to the database | Start MySQL and import the SQL file |
 | Review estimates are unavailable | Run `py app.py`, then refresh the plain PHP product page |
-| `model.joblib` not found | Run `py train_model.py` first |
+| `model.joblib` not found | Download it again from this repository, or train the model again |
 | `py` is not recognised | Use `python` instead of `py` |
 | `vendor/autoload.php` not found | Run `composer install` |
 | No application encryption key | Copy `.env.example` to `.env`, then run `php artisan key:generate` |

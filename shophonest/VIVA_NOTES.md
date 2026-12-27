@@ -32,6 +32,7 @@ It is a decision tool. It does not sell anything.
 | `web/includes/ranking.php` | The ranking formula |
 | `web/includes/ml_client.php` | Talks to Python |
 | `ml_service/train_model.py` | Trains and compares the models |
+| `ml_service/test_on_human_fakes.py` | Tests the model on fakes written by people |
 | `ml_service/app.py` | Flask service that uses the trained model |
 
 If you only have time for three files, learn `ranking.php`, `data.php` and `train_model.py`.
@@ -42,12 +43,14 @@ Himchuli Audio, Balanced ranking (price 40, rating 30, credibility 30). The chea
 
 - Price: 4150 / 4290 = 0.967. Then 0.967 x 40 = **38.7**
 - Rating: 4.4 / 5 = 0.88. Then 0.88 x 30 = **26.4**
-- Credibility: 74 / 100 = 0.74. Then 0.74 x 30 = **22.2**
-- Total: 38.7 + 26.4 + 22.2 = 87.3, shown as **87**
+- Credibility: 72 / 100 = 0.72. Then 0.72 x 30 = **21.6**
+- Total: 38.7 + 26.4 + 21.6 = 86.7, shown as **87**
+
+Himchuli Audio comes second. Naya Bazaar Mobile gets 40 + 27.6 + 23.1 = 90.7 and is first.
 
 The price score is the lowest price divided by the seller's price. The literature review uses the same formula (Table 3).
 
-The credibility part changes when you train on the real dataset. The method stays the same.
+If you train the model again, the credibility part may change. The method stays the same.
 
 ## The credibility range
 
@@ -61,8 +64,9 @@ Say this before the examiner does.
 ## Questions you may get
 
 **Why is the cheapest seller not always first, even with "Price matters most"?**
-The price score falls in proportion to the price. Himchuli Audio costs about 3% more than the cheapest seller, so its price
-score is only about 3% lower. Better reviews can make up for that small difference. A much higher price is harder to make up for.
+The price score falls in proportion to the price. For the Tato Steel Kettle, Suruchi Electronics costs NPR 2,290 and the
+cheapest seller NPR 2,190, so its price score is only about 4% lower. Its better star rating and credibility make up for that.
+A much higher price is harder to make up for.
 
 **What is TF-IDF?**
 A way to turn text into numbers. A word gets a high number if it appears often in this review but rarely in the others.
@@ -84,6 +88,21 @@ To check the model on reviews it has never seen. Testing on the training reviews
 **What are precision and recall?**
 Precision: of the reviews we called suspicious, how many really were? Recall: of all the suspicious reviews, how many did we find?
 Precision matters a lot here, because a mistake means doubting an honest reviewer.
+
+**How accurate is the model?**
+92.5% on 7,966 test reviews it had never seen, with a macro F1 of 0.924. The baseline got 50.6%. At the 0.5 limit it
+wrongly flags 5.4% of honest reviews. The details are in `ml_service/evaluation_report.txt`.
+
+**Linear SVM scored higher. Why not use it?**
+It got 94.3%, but it doesn't give a probability, and the credibility estimate needs one.
+
+**Does it catch fakes written by people?**
+Almost never. On hotel reviews that people were paid to invent, it caught 4 of 800. It learned from computer-written fakes, so
+it only knows that style. See `ml_service/evaluation_human_fakes.txt`.
+
+**Why does Naya Bazaar Mobile get a good estimate with reviews like "Best product best quality best seller"?**
+Those reviews look like adverts to us, but they don't look computer-written to the model. This is the same limit, seen on our own
+site, and the reason the estimate is never shown as proof.
 
 **Can it detect fake reviews?**
 No, it can't prove a review is fake. It finds writing patterns similar to computer-written reviews. That is why the label says "potentially suspicious".
@@ -122,7 +141,7 @@ place. That is CSS, not JavaScript. Browsers without this feature just show the 
 ## Weak points to admit
 
 - Products, sellers, prices and reviews are demo data.
-- Until you train on the real dataset, the model's accuracy means nothing.
+- The accuracy only holds for computer-written fakes. The model misses almost all fakes written by people.
 - The model only reads the words. It doesn't know who wrote them.
 - The weights are design choices. They have not been tested with users yet.
 - Making the first account the admin is only acceptable for a demo.
