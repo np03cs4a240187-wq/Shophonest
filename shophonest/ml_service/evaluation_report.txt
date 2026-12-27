@@ -1,53 +1,113 @@
-Data: demo_reviews.csv, 48 training and 12 test reviews
+Data: fake reviews dataset.csv, 39830 reviews after removing repeats and near-copies
+Training: 23898 reviews (12089 original, 11809 suspicious)
+Validation: 7966 reviews (4029 original, 3937 suspicious)
+Test: 7966 reviews (4030 original, 3936 suspicious)
+
+=== Validation macro F1, used to choose the website's model ===
+0.336  Baseline (always guesses the most common label)
+0.893  Naive Bayes
+0.938  Linear SVM
+0.923  Logistic Regression, words
+0.917  Logistic Regression, characters
+Chosen for the website: Logistic Regression, words
+
+=== Test results ===
 
 Baseline (always guesses the most common label)
               precision    recall  f1-score   support
 
-    original       0.50      1.00      0.67         6
-  suspicious       0.00      0.00      0.00         6
+    original      0.506     1.000     0.672      4030
+  suspicious      0.000     0.000     0.000      3936
 
-    accuracy                           0.50        12
-   macro avg       0.25      0.50      0.33        12
-weighted avg       0.25      0.50      0.33        12
-Confusion matrix:
-[[6 0]
- [6 0]]
+    accuracy                          0.506      7966
+   macro avg      0.253     0.500     0.336      7966
+weighted avg      0.256     0.506     0.340      7966
+
+Confusion matrix (rows = true label, columns = guess):
+[[4030    0]
+ [3936    0]]
 
 Naive Bayes
               precision    recall  f1-score   support
 
-    original       1.00      1.00      1.00         6
-  suspicious       1.00      1.00      1.00         6
+    original      0.948     0.844     0.893      4030
+  suspicious      0.856     0.953     0.902      3936
 
-    accuracy                           1.00        12
-   macro avg       1.00      1.00      1.00        12
-weighted avg       1.00      1.00      1.00        12
-Confusion matrix:
-[[6 0]
- [0 6]]
+    accuracy                          0.898      7966
+   macro avg      0.902     0.898     0.897      7966
+weighted avg      0.903     0.898     0.897      7966
+
+Confusion matrix (rows = true label, columns = guess):
+[[3400  630]
+ [ 186 3750]]
 
 Linear SVM
               precision    recall  f1-score   support
 
-    original       1.00      1.00      1.00         6
-  suspicious       1.00      1.00      1.00         6
+    original      0.937     0.950     0.944      4030
+  suspicious      0.948     0.935     0.942      3936
 
-    accuracy                           1.00        12
-   macro avg       1.00      1.00      1.00        12
-weighted avg       1.00      1.00      1.00        12
-Confusion matrix:
-[[6 0]
- [0 6]]
+    accuracy                          0.943      7966
+   macro avg      0.943     0.943     0.943      7966
+weighted avg      0.943     0.943     0.943      7966
 
-Logistic Regression
+Confusion matrix (rows = true label, columns = guess):
+[[3830  200]
+ [ 256 3680]]
+
+Logistic Regression, words
               precision    recall  f1-score   support
 
-    original       1.00      1.00      1.00         6
-  suspicious       1.00      1.00      1.00         6
+    original      0.908     0.946     0.927      4030
+  suspicious      0.943     0.902     0.922      3936
 
-    accuracy                           1.00        12
-   macro avg       1.00      1.00      1.00        12
-weighted avg       1.00      1.00      1.00        12
-Confusion matrix:
-[[6 0]
- [0 6]]
+    accuracy                          0.925      7966
+   macro avg      0.925     0.924     0.924      7966
+weighted avg      0.925     0.925     0.925      7966
+
+Confusion matrix (rows = true label, columns = guess):
+[[3814  216]
+ [ 385 3551]]
+
+Logistic Regression, characters
+              precision    recall  f1-score   support
+
+    original      0.920     0.921     0.921      4030
+  suspicious      0.919     0.918     0.919      3936
+
+    accuracy                          0.920      7966
+   macro avg      0.920     0.920     0.920      7966
+weighted avg      0.920     0.920     0.920      7966
+
+Confusion matrix (rows = true label, columns = guess):
+[[3712  318]
+ [ 321 3615]]
+
+=== More detail on the chosen model: Logistic Regression, words ===
+Average precision (area under the precision-recall curve): 0.981
+
+Limit  Honest reviews wrongly flagged  Suspicious reviews found
+0.5      5.4%                           90.2%
+0.6      2.6%                           84.9%
+0.7      1.2%                           77.8%
+0.8      0.4%                           67.0%
+0.9      0.0%                           48.3%
+
+Macro F1 for each product category:
+0.916  Books_5 (872 reviews)
+0.915  Clothing_Shoes_and_Jewelry_5 (741 reviews)
+0.935  Electronics_5 (783 reviews)
+0.938  Home_and_Kitchen_5 (793 reviews)
+0.917  Kindle_Store_5 (919 reviews)
+0.884  Movies_and_TV_5 (699 reviews)
+0.929  Pet_Supplies_5 (841 reviews)
+0.938  Sports_and_Outdoors_5 (763 reviews)
+0.936  Tools_and_Home_Improvement_5 (779 reviews)
+0.934  Toys_and_Games_5 (776 reviews)
+
+Honest reviews the model was most wrong about:
+0.95  the quality is great, the color is awesome and the fit is perfect!
+0.89  Great movie. My grandson loves it. He is just 3 and sits through the whole movie. Plays with play swords and pretends he is in the movie.
+0.87  Very good quality. I am glad I bought these.
+0.87  bought this for my wife and she was surprised to see how small it was. Had to return it.
+0.86  I received a free copy of the book in exchange for an honest review. That does not change my review or rating on this book. I really enjoyed the story

@@ -1,4 +1,5 @@
 flask
 pandas
-scikit-learn
+# Same version that trained model.joblib, because a saved model may not load in another one
+scikit-learn==1.10.0
 joblib
