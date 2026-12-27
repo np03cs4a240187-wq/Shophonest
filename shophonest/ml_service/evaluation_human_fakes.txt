@@ -1,0 +1,14 @@
+Data: op_spam_v1.4, 1600 hotel reviews the model has never seen
+
+              precision    recall  f1-score   support
+
+    truthful      0.499     0.993     0.664       800
+   deceptive      0.400     0.005     0.010       800
+
+    accuracy                          0.499      1600
+   macro avg      0.450     0.499     0.337      1600
+weighted avg      0.450     0.499     0.337      1600
+
+Confusion matrix (rows = true label, columns = guess):
+[[794   6]
+ [796   4]]
